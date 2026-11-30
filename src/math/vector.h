@@ -13,6 +13,7 @@ public:
     [[nodiscard]] Vector operator-(const Vector &other) const;
 
     [[nodiscard]] double dot(const Vector &other) const;
+    [[nodiscard]] Vector cross(const Vector &other) const;
     [[nodiscard]] double length() const;
     [[nodiscard]] Vector normalised() const;
 

@@ -50,3 +50,23 @@ TEST_CASE("normalised keeps the direction and gives length 1", "[vector]")
     requireVectorsEqual(Vector(3, -4, 0).normalised(), Vector(0.6, -0.8, 0));
     REQUIRE_THAT(Vector(3, 4, 12).normalised().length(), WithinAbs(1, tolerance));
 }
+
+TEST_CASE("the cross product of x and y is z", "[vector]")
+{
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 1, 0)), Vector(0, 0, 1));
+}
+
+TEST_CASE("the cross product changes sign when the order changes", "[vector]")
+{
+    requireVectorsEqual(Vector(0, 1, 0).cross(Vector(1, 0, 0)), Vector(0, 0, -1));
+}
+
+TEST_CASE("the cross product of two edges gives their perpendicular", "[vector]")
+{
+    requireVectorsEqual(Vector(2, 0, 0).cross(Vector(1, 2, 0)), Vector(0, 0, 4));
+}
+
+TEST_CASE("the cross product of parallel vectors is the zero vector", "[vector]")
+{
+    requireVectorsEqual(Vector(1, 2, 3).cross(Vector(2, 4, 6)), Vector(0, 0, 0));
+}
