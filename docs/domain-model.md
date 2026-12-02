@@ -14,12 +14,13 @@ The concepts of the client's domain and how the code represents them. The words 
 | Shape | A surface that can answer with its nearest ray hit | `Shape` (`geometry/`) |
 | Sphere | A round `Shape` with a centre and radius | `Sphere` (`geometry/`) |
 | Plane | A flat `Shape` with a point and normal | `Plane` (`geometry/`) |
+| Triangle | A flat `Shape` with three corners | `Triangle` (`geometry/`) |
 | Scene | The shapes and the sun in the world | `Scene` (`scene/`) |
 | Camera | The eye and the screen it looks through | `Camera` (`render/`) |
 | Image | A grid of coloured pixels | `Image` (`image/`) |
 | Trace | Find the colour seen along one ray | `trace` (`render/`) |
 | Render | Trace one ray per pixel to fill an image | `Camera::render` |
-| Saver | Writes an image to a file | `ImageSaver`, `PngSaver` (`image/`, `io/`) |
+| Saver | Writes an image to a file | `ImageSaver`, `PngSaver`, `JpegSaver` (`image/`, `io/`) |
 
 ## Relationships
 
@@ -62,6 +63,8 @@ classDiagram
         save(Image, path)
     }
     class PngSaver
+    class Triangle
+    class JpegSaver
 
     Ray *-- Vector : origin, direction
     Sphere *-- Vector : centre
@@ -81,6 +84,10 @@ classDiagram
     Camera ..> Image : returns
     ImageSaver <|.. PngSaver
     ImageSaver ..> Image : saves
+    Triangle *-- Vector : three corners
+    Triangle *-- Material
+    Shape <|.. Triangle
+    ImageSaver <|.. JpegSaver
 ```
 
 `trace(Ray, Scene)` returns the shaded colour of the nearest hit, or black when the scene is missed.
